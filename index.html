@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Islamic Prayer App</title>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0f172a; /* Dark Blue/Green shade for better look */
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .widget-card {
+            width: 100%;
+            max-width: 360px;
+            padding: 25px;
+            border-radius: 30px;
+            background: rgba(20, 184, 166, 0.15); /* Glassmorphism */
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #clock {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: -2px;
+        }
+
+        .date-info { text-align: right; }
+        .day { font-size: 0.85rem; font-weight: bold; color: #fcd34d; display: block; }
+
+        .location {
+            color: #fcd34d; 
+            font-size: 0.95rem;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0 20px 0;
+        }
+
+        /* ဇယားကို ၃ ခု တစ်တန်းစီ ၂ တန်း ပေါ်အောင် လုပ်ထားသည် */
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 10px;
+        }
+
+        .prayer-item { display: flex; flex-direction: column; }
+        .label { font-size: 0.75rem; opacity: 0.5; margin-bottom: 5px; }
+        .value { font-size: 1rem; font-weight: 600; }
+        .highlight { color: #5eead4; } /* နေထွက်ချိန်ကို အရောင်ခွဲထားသည် */
+
+    </style>
+</head>
+<body>
+
+    <div class="widget-card">
+        <div class="header">
+            <h1 id="clock">12:00</h1>
+            <div class="date-info">
+                <span class="day" id="day-name">SATURDAY</span>
+                <span class="full-date" style="font-size: 0.7rem; opacity: 0.6;" id="date-text">JAN 31, 2026</span>
+            </div>
+        </div>
+
+        <div class="location">📍 နေပြည်တော်၊ တပ်ကုန်းမြို့</div>
+        
+        <div class="divider"></div>
+
+        <div class="prayer-grid">
+            <div class="prayer-item">
+                <span class="label">ဖဂျရ်</span>
+                <span class="value">05:25</span>
+            </div>
+            <div class="prayer-item">
+                <span class="label">နေထွက်</span>
+                <span class="value highlight">06:40</span>
+            </div>
+            <div class="prayer-item">
+                <span class="label">ဇုဟ်ရ်</span>
+                <span class="value">12:19</span>
+            </div>
+            <div class="prayer-item">
+                <span class="label">အဆွရ်</span>
+                <span class="value">04:21</span>
+            </div>
+            <div class="prayer-item">
+                <span class="label">နေဝင်</span>
+                <span class="value">05:58</span>
+            </div>
+            <div class="prayer-item">
+                <span class="label">အေရှာ</span>
+                <span class="value">07:13</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            let h = now.getHours();
+            let m = now.getMinutes();
+            h = h < 10 ? '0' + h : h;
+            m = m < 10 ? '0' + m : m;
+            document.getElementById('clock').textContent = h + ":" + m;
+
+            const days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+            const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+            document.getElementById('day-name').textContent = days[now.getDay()];
+            document.getElementById('date-text').textContent = months[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
